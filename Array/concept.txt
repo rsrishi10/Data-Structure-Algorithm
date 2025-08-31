@@ -1,0 +1,52 @@
+
+SCENARIO 1: What was the price on day 3?
+
+
+ Stock_prices  = [298,305,320,301,292]
+ 
+ Stock_prices   
+
+                   |---------------------|                        
+    0X00500        |   298               |
+    0X00504        |   305               |  
+    0X00508        |   320               | 
+    0X0050A        |   301               |
+    0X0050F        |   292               |
+                   |---------------------|
+                   
+                   
+ Stock_prices[0] ----> 0X00500
+ Stock_prices[2] ----> 0X00500 + 2 * sizeof(int)
+ stock_prices[2] ----> 0X00508
+ 
+ 
+ Lookup by index is o(1)
+
+ -------------------------------------------------------
+ 
+ SCENARIO 2: On what day price is 301?
+ 
+ 
+ for i in range(len(Stock_prices)):
+    if Stock_prices[i] == 301:
+        return (i)
+        
+ -------------------------------------------------------
+
+SCENARIO 3: Print all the prices
+
+for price in Stock_prices:
+    print(price)
+    
+Array traversal is o(n)
+
+ --------------------------------------------------------
+
+SCENARIO 4: Insert new price at index 1
+
+Stock_prices.insert(1, 300)
+
+if we insert a new price at index 1, we need to shift all the prices after index 1 to the right by one index.
+so it is also o(n)
+
+        
